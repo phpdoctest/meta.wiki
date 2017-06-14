@@ -5,9 +5,8 @@ These might need to be replaced with keywords that can be replaced on ```git arc
 SVN-Keywords are:
 
 * Id - Not used throughout the english documentations
-* Author - 
-* Date
+* Author - Not used throughout the english documentation
+* Date - 
 * File
-* Author
 * Revision
 * Source
