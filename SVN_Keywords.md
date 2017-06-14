@@ -4,9 +4,11 @@ These might need to be replaced with keywords that can be replaced on ```git arc
 
 SVN-Keywords are:
 
-* Id - Not used throughout the english documentations
-* Author - Not used throughout the english documentation
-* Date - 
+* Id
+* Author
+* Date 
 * File
 * Revision
 * Source
+
+Find them with ```grep --exclude-dir .git -r '\$Id\$' .``` (replace Id with whatever you look for)
