@@ -21,6 +21,8 @@ Now let's fetch the english docs
 cd ..
 git svn clone -T phpdoc/en/trunk -t phpdoc/en/tags -b phpdoc/en/branches https://svn.php.net/repository/  en
 cd en
+git svn log --show-commit --oneline > hash.table
+git add hash.table
 git gc
 git remote add origin git@github.com:phpdoctest/en.git
 git push origin master
