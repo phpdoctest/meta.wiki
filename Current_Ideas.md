@@ -15,6 +15,13 @@ git remote add origin git@github.com:phpdoctest/doc-base.git
 git push origin master
 ```
 
+To handle the transition I also need some files from the `meta`-repository. So let's check them out at this stage:
+
+```bash
+cd ..
+git clone git@github.com:phpdoctest/meta.git
+``` 
+
 Now let's fetch the english docs
 
 ```bash
@@ -29,12 +36,11 @@ git push origin master
 cd ..
 ```
 
-And then create a meta-package that combines the english docs with the base-stuff
+And finally let's fetch a translation.
 
 ```bash
-mkdir phpdoc-en
-cd phpdoc-en
-git init
-git submodule add git@github.com:phpdoctest/doc-base.git
-git submodule add git@github.com:phpdoctest/en.git
-git commit -m "Initial Commit"
+cd ..
+git svn clone -T phpdoc/de/trunk -t phpdoc/de/tags -b phpdoc/de/branches https://svn.php.net/repository/  de
+cd de
+../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
+```
