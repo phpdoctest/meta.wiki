@@ -42,5 +42,11 @@ And finally let's fetch a translation.
 cd ..
 git svn clone -T phpdoc/de/trunk -t phpdoc/de/tags -b phpdoc/de/branches https://svn.php.net/repository/  de
 cd de
+git gc
+git remote add origin git@github.com:phpdoctest/de.git
+git push origin master
 ../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
+git add .
+git ci -m "Replaces SVN Revisions with GIT Hashes"
+git push origin master
 ```
