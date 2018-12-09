@@ -29,6 +29,7 @@ Most of the current workflow remains unchanged. The notable changes include:
       scripts like `setup.php` (or some others e.g. on doc.php.net) could iterate
       over that list and process all of the translations. The obvious disadvantage
       is one more place to keep in sync, though.
+      We can use [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) for that though.
 
 ## Hopefully definitive todo
 
