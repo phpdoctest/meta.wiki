@@ -47,6 +47,7 @@ git remote add origin git@github.com:phpdoctest/de.git
 git push origin master
 # TODO: Do this with a git filter-branch only for the collected commits...
 # For that we need to write the last fetched commit-hash to a file so we can reference it later
+#  git filter-branch --tree-filter '/home/aheigl/projects/private/phpdoc/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /home/aheigl/projects/private/phpdoc/en/hash.table'
 ../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
 git add .
 git ci -m "Replaces SVN Revisions with GIT Hashes"
