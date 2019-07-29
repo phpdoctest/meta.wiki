@@ -49,7 +49,8 @@ git remote add origin git@github.com:phpdoctest/de.git
 git svn rebase
 # For that we need to write the last fetched commit-hash to a file so we can reference it later
 rm /tmp/gitlog || true && git filter-branch --tree-filter '/home/aheigl/projects/private/phpdoc/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /home/aheigl/projects/private/phpdoc/en/hash.table' --commit-filter 'echo -n "${GIT_COMMIT}," >>/tmp/gitlog; git commit-tree "$@" | tee -a /tmp/gitlog' `cat last_modified_commit`..HEAD
-# Use /tmp/gitlog to modify the refs
+while read line; do IFS="," read -ra HASH <<< $line; ../meta/bin/phpdocmeta replaceHashForRevisionInSvnRefTable -o ${HASH[0]} -r ${HASH[1]}; done < /tmp/gitlog 
+rm -rf /tmp/gitlog
 
 ## Not necessary anymore
 #../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
