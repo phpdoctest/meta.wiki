@@ -46,11 +46,14 @@ git gc
 git remote add origin git@github.com:phpdoctest/de.git
 
 # TODO: Do this with a git filter-branch only for the collected commits...
-git svn fetch
+git svn rebase
 # For that we need to write the last fetched commit-hash to a file so we can reference it later
-git filter-branch --tree-filter '/home/aheigl/projects/private/phpdoc/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /home/aheigl/projects/private/phpdoc/en/hash.table'
-../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
-git add .
-git ci -m "Replaces SVN Revisions with GIT Hashes"
+git filter-branch --tree-filter '/path/to/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /path/to/en/hash.table' --commit-filter '/path/to/meta/bin/phpdocmeta replaceHashForRevisionInSvnRefTable -o ${GIT_COMMIT} -r $@'
+
+## Not necessary anymore
+#../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
+#git add .
+#git ci -m "Replaces SVN Revisions with GIT Hashes"
+# Still to do: Create a file with the latest hash and use that in the above git filter branch as starting point
 git push origin master
 ```
