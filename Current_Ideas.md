@@ -43,20 +43,30 @@ cd ..
 git svn clone -T phpdoc/de/trunk -t phpdoc/de/tags -b phpdoc/de/branches https://svn.php.net/repository/  de
 cd de
 git gc
-git remote add origin git@github.com:phpdoctest/de.git
+git remote add upstream git@github.com:phpdoctest/de.git
 
-# TODO: Do this with a git filter-branch only for the collected commits...
+# This needs to be done once without the `\`cat last_modified_commit\`..HEAD` 
+# and can from then on be executed via a cron-task.
+# Fetch the latest from SVN
 git svn rebase
-# For that we need to write the last fetched commit-hash to a file so we can reference it later
+# Replace the revision-number with the commit-hash from the english repo.
+# This needs the revision-hash-map to be up-to date! Start with the last 
+# revision of the last run (We'll write that to a file later). Additionally 
+# we keep a map of old hash => new hash. We need that in the next step
 rm /tmp/gitlog || true && git filter-branch --tree-filter '/home/aheigl/projects/private/phpdoc/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /home/aheigl/projects/private/phpdoc/en/hash.table' --commit-filter 'echo -n "${GIT_COMMIT}," >>/tmp/gitlog; git commit-tree "$@" | tee -a /tmp/gitlog' `cat last_modified_commit`..HEAD
+# Use the oldHash=>newHash Map to modify all the relevant metadata-files
+# and replace the old hash with the new one
 while read line; do IFS="," read -ra HASH <<< $line; ../meta/bin/phpdocmeta replaceHashForRevisionInSvnRefTable -o ${HASH[0]} -r ${HASH[1]}; done < /tmp/gitlog 
+# Remove the hash-map file
 rm -rf /tmp/gitlog
+# Note the last changed commit for the next run
+git rev-parse HEAD > last_modified_commit
+# Push the changes to the upstream repo
+git push upstream master
+
 
 ## Not necessary anymore
 #../meta/bin/phpdocmeta replaceEnglishRevisionTag -t ../en/hash.table
 #git add .
 #git ci -m "Replaces SVN Revisions with GIT Hashes"
-# Still to do: Create a file with the latest hash and use that in the above git filter branch as starting point
-git rev-parse HEAD > last_modified_commit
-git push origin master
 ```
