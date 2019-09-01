@@ -34,6 +34,13 @@ cd /srv/phpdocs
 git clone git@github.com:phpdoctest/meta.git
 ```
 
+Before we clone the SVN content and push that to the git server of the PHP-Project let's create a new SSH-key and add that to the profile on master.php.net.
+
+```bash
+ssh-keygen -t RSA -f /home/heiglandreas/.ssh/heiglandreas@php.net
+cat ~/.ssh/heiglandreas@php.net.pub
+```
+
 Then let's clone the first SVN content. The `doc-base`.
 
 ```bash
@@ -41,7 +48,7 @@ git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-bas
 cd doc-base
 git gc
 git remote add origin git@git.php.net:doc/base.git
-# This does not work yet due to ssh-key mismatch. We're working on that!
+# This does not work yet due to missing karma. We're working on that!
 #git push origin master
 ```
 
@@ -57,7 +64,7 @@ git svn log --show-commit --oneline > hash.table
 # git add hash.table
 git gc
 git remote add origin git@github.com:phpdoctest/en.git
-# This does not yet work doe to key muismatch. See above!
+# This does not yet work due to missing karma. We're working on that!
 #git push origin master
 cd ..
 ```
