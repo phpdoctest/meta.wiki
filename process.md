@@ -45,3 +45,20 @@ git remote add origin git@git.php.net:doc/base.git
 #git push origin master
 ```
 
+Next step is to get the english base documentation:
+
+```bash
+cd ..
+git svn clone -T phpdoc/en/trunk -t phpdoc/en/tags -b phpdoc/en/branches https://svn.php.net/repository/  en
+cd en
+# This will then be repeated using a cron-job
+git svn fetch
+git svn log --show-commit --oneline > hash.table
+# git add hash.table
+git gc
+git remote add origin git@github.com:phpdoctest/en.git
+# This does not yet work doe to key muismatch. See above!
+#git push origin master
+cd ..
+```
+
