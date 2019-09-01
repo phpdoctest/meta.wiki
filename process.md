@@ -40,7 +40,7 @@ Then let's clone the first SVN content. The `doc-base`.
 git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-base/branches https://svn.php.net/repository/ doc-base
 cd doc-base
 git gc
-git remote add origin git@git.php.net:doc/doc-base.git
+git remote add origin git@git.php.net:doc/base.git
 git push origin master
 ```
 
