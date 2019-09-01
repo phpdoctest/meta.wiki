@@ -28,7 +28,7 @@ First I need a new SSH-keypair and add the public one to my github acount to be 
 ```bash
 ssh-keygen -t RSA -f /home/heiglandreas/.ssh/heiglandreas@github.com
 cat ~/.ssh/heiglandreas@github.com.pub
-// Add that public key to my github account
+# Add that public key to my github account
 echo -e "host github.com\nuser heiglandreas\nidentityfile /home/heiglandreas/.ssh/heiglandreas@github.com\n" > ~/.ssh/config
 cd /srv/phpdocs
 git clone git@github.com:phpdoctest/meta.git
@@ -41,7 +41,7 @@ git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-bas
 cd doc-base
 git gc
 git remote add origin git@git.php.net:doc/base.git
-// This does not work yet due to ssh-key mismatch. We're working on that!
-//git push origin master
+# This does not work yet due to ssh-key mismatch. We're working on that!
+#git push origin master
 ```
 
