@@ -23,6 +23,19 @@ sudo chmod 775 /src/phpdocs
 
 Now off to cloning the repos and setting up the process....
 
+First I need a new SSH-keypair and add the public one to my github acount to be able to clone the meta-repo from the the phpdoctest-github-repo.
+
+```bash
+ssh-keygen -t RSA -f /home/heiglandreas/.ssh/heiglandreas@github.com
+cat ~/.ssh/heiglandreas@github.com.pub
+// Add that public key to my github account
+echo -e "host github.com\nuser heiglandreas\nidentityfile /home/heiglandreas/.ssh/heiglandreas@github.com\n" > ~/.ssh/config
+cd /srv/phpdocs
+git clone git@github.com:phpdoctest/meta.git
+```
+
+Then let's clone the first SVN content. The `doc-base`.
+
 ```bash
 git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-base/branches https://svn.php.net/repository/ doc-base
 cd doc-base
