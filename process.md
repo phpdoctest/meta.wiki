@@ -41,6 +41,7 @@ git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-bas
 cd doc-base
 git gc
 git remote add origin git@git.php.net:doc/base.git
-git push origin master
+// This does not work yet due to ssh-key mismatch. We're working on that!
+//git push origin master
 ```
 
