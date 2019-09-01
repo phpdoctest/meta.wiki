@@ -1,0 +1,33 @@
+# Current Process
+
+The technical issues are all solved by now. For more details have a look at the [Current Ideas](Current_Ideas)-Page on how the SVN-repositories are converted to git.
+
+Now the technical part needs to run somewhere in the background to continually convert the new SVN content to git. For that I've asked [DigitalOcean](https:/digitalocean.com) whether they would sponsor a droplet. But it turned out, that the PHP-project still has some unused droplets from them and Rasmus thankfully provided me with access to a newly created one.
+
+I then ran the following commands on that new droplet to get the basics installed.
+
+```bash
+sudo apt-get install git git-svn php7.3-cli
+```
+
+Then I created a new folder in `/srv/` as the base directory of the conversion. To make it easier for others to help in that transition and to reduce bus-factor I added a new group to the system added myself to it and changed my umask to allow access to newly created files for other members of the group by running these commands:
+
+```bash
+sudo groupadd svngit
+sudo usermod -g svngit heiglandreas
+echo -e "umask 0002\n" > ~/.bashrc
+sudo mkdir /srv/phpdocs
+sudo chown heiglandreas:svngit /src/phpdocs
+sudo chmod 775 /src/phpdocs
+```
+
+Now off to cloning the repos and setting up the process....
+
+```bash
+git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-base/branches https://svn.php.net/repository/ doc-base
+cd doc-base
+git gc
+git remote add origin git@git.php.net:doc/doc-base.git
+git push origin master
+```
+
