@@ -58,8 +58,9 @@ Next step is to get the english base documentation:
 cd ..
 git svn clone -T phpdoc/en/trunk -t phpdoc/en/tags -b phpdoc/en/branches https://svn.php.net/repository/  en
 cd en
+git remote add origin git@git.php.net:doc/en.git
 # This will then be repeated using a cron-job
-git svn fetch
+git svn rebase
 git svn log --show-commit --oneline > hash.table
 # git add hash.table
 git gc
@@ -69,3 +70,30 @@ git remote add origin git@github.com:phpdoctest/en.git
 cd ..
 ```
 
+And then let's clone the first translated language. Let's start with german as that repo is already available on git.php.net.
+
+```batch
+cd /srv/phpdocs
+git svn clone -T phpdoc/de/trunk -t phpdoc/de/tags -b phpdoc/de/branches https://svn.php.net/repository/  de
+cd de
+git gc
+git remote add upstream git@git.php.net:doc/de.git
+
+# This needs to be done once without the `\`cat last_modified_commit\`..HEAD` 
+# and can from then on be executed via a cron-task.
+# Fetch the latest from SVN
+git svn rebase
+# Replace the revision-number with the commit-hash from the english repo.
+# This needs the revision-hash-map to be up-to date! Start with the last 
+# revision of the last run (We'll write that to a file later). Additionally 
+# we keep a map of old hash => new hash. We need that in the next step
+rm /tmp/gitlog || true && git filter-branch --tree-filter '/srv/phpdocs/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /srv/phpdocs/en/hash.table' --commit-filter 'echo -n "${GIT_COMMIT}," >>/tmp/gitlog; git commit-tree "$@" | tee -a /tmp/gitlog' `cat last_modified_commit`..HEAD
+# Use the oldHash=>newHash Map to modify all the relevant metadata-files
+# and replace the old hash with the new one
+while read line; do IFS="," read -ra HASH <<< $line; ../meta/bin/phpdocmeta replaceHashForRevisionInSvnRefTable -o ${HASH[0]} -r ${HASH[1]}; done < /tmp/gitlog 
+# Remove the hash-map file
+rm -rf /tmp/gitlog
+# Note the last changed commit for the next run
+git rev-parse HEAD > last_modified_commit
+# Push the changes to the upstream repo
+git push upstream master
