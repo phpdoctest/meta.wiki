@@ -7,7 +7,7 @@ Now the technical part needs to run somewhere in the background to continually c
 I then ran the following commands on that new droplet to get the basics installed.
 
 ```bash
-sudo apt-get install git git-svn php7.3-cli
+sudo apt-get install git git-svn php7.3-cli composer
 ```
 
 Then I created a new folder in `/srv/` as the base directory of the conversion. To make it easier for others to help in that transition and to reduce bus-factor I added a new group to the system added myself to it and changed my umask to allow access to newly created files for other members of the group by running these commands:
@@ -32,6 +32,8 @@ cat ~/.ssh/heiglandreas@github.com.pub
 echo -e "host github.com\nuser heiglandreas\nidentityfile /home/heiglandreas/.ssh/heiglandreas@github.com\n" > ~/.ssh/config
 cd /srv/phpdocs
 git clone git@github.com:phpdoctest/meta.git
+cd meta
+composer update
 ```
 
 Before we clone the SVN content and push that to the git server of the PHP-Project let's create a new SSH-key and add that to the profile on master.php.net.
@@ -59,6 +61,7 @@ cd ..
 git svn clone -T phpdoc/en/trunk -t phpdoc/en/tags -b phpdoc/en/branches https://svn.php.net/repository/  en
 cd en
 git remote add origin git@git.php.net:doc/en.git
+git config diff.renameLimit 777
 # This will then be repeated using a cron-job
 git svn rebase
 git svn log --show-commit --oneline > hash.table
