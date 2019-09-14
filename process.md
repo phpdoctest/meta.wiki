@@ -90,14 +90,14 @@ git svn rebase
 # This needs the revision-hash-map to be up-to date! Start with the last 
 # revision of the last run (We'll write that to a file later). Additionally 
 # we keep a map of old hash => new hash. We need that in the next step
-rm /tmp/gitlog || true && git filter-branch --tree-filter '/srv/phpdocs/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /srv/phpdocs/en/hash.table' --commit-filter 'echo -n "${GIT_COMMIT}," >>/tmp/gitlog; git commit-tree "$@" | tee -a /tmp/gitlog' `cat last_modified_commit`..HEAD
+rm ./.transitionlog || true && git filter-branch --tree-filter '/srv/phpdocs/meta/bin/phpdocmeta replaceEnglishRevisionTag -t /srv/phpdocs/en/hash.table' --commit-filter 'echo -n "${GIT_COMMIT}," >>./.transitionlog; git commit-tree "$@" | tee -a ./.transitionlog' `cat last_modified_commit`..HEAD
 # Pack the refs. This might not be necessary but it makes things more predictable
 git pack-refs
 # Use the oldHash=>newHash Map to modify all the relevant metadata-files
 # and replace the old hash with the new one
-while read line; do IFS="," read -ra HASH <<< $line; ../meta/bin/phpdocmeta replaceHashForRevisionInSvnRefTable -o ${HASH[0]} -r ${HASH[1]}; done < /tmp/gitlog 
+while read line; do IFS="," read -ra HASH <<< $line; ../meta/bin/phpdocmeta replaceHashForRevisionInSvnRefTable -o ${HASH[0]} -r ${HASH[1]}; done < ./.transitionlog
 # Remove the hash-map file
-rm -rf /tmp/gitlog
+rm -rf ./.transitionlog
 # Note the last changed commit for the next run
 git rev-parse HEAD > last_modified_commit
 # Push the changes to the upstream repo
