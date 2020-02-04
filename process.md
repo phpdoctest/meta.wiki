@@ -43,10 +43,17 @@ ssh-keygen -t RSA -f /home/heiglandreas/.ssh/heiglandreas@php.net
 cat ~/.ssh/heiglandreas@php.net.pub
 ```
 
+And we also need an up-to-date author file. 
+
+```bash
+cd /srv/phpdocs
+wget https://gist.githubusercontent.com/nikic/b14c22699fc0360aded12a2ea62d6234/raw/35af16c6ea5e5c9e8e540b9f7f0e0a56fa441ab8/authors.map
+```
+
 Then let's clone the first SVN content. The `doc-base`.
 
 ```bash
-git svn clone -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-base/branches https://svn.php.net/repository/ doc-base
+git svn clone --authors-file=authors.map -T phpdoc/doc-base/trunk -t phpdoc/doc-base/tags -b phpdoc/doc-base/branches https://svn.php.net/repository/ doc-base
 cd doc-base
 git gc
 git remote add origin git@git.php.net:doc/base.git
@@ -58,7 +65,7 @@ Next step is to get the english base documentation:
 
 ```bash
 cd ..
-git svn clone -T phpdoc/en/trunk -t phpdoc/en/tags -b phpdoc/en/branches https://svn.php.net/repository/  en
+git svn clone --authors-file=authors.map -T phpdoc/en/trunk -t phpdoc/en/tags -b phpdoc/en/branches https://svn.php.net/repository/  en
 cd en
 git remote add origin git@git.php.net:doc/en.git
 git config diff.renameLimit 777
@@ -77,7 +84,7 @@ And then let's clone the first translated language. Let's start with german as t
 
 ```batch
 cd /srv/phpdocs
-git svn clone -T phpdoc/de/trunk -t phpdoc/de/tags -b phpdoc/de/branches https://svn.php.net/repository/  de
+git svn clone --authors-file=authors.map -T phpdoc/de/trunk -t phpdoc/de/tags -b phpdoc/de/branches https://svn.php.net/repository/  de
 cd de
 git gc
 git remote add upstream git@git.php.net:doc/de.git
