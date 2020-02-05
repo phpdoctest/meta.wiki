@@ -47,7 +47,7 @@ And we also need an up-to-date author file.
 
 ```bash
 cd /srv/phpdocs
-wget https://gist.githubusercontent.com/nikic/b14c22699fc0360aded12a2ea62d6234/raw/35af16c6ea5e5c9e8e540b9f7f0e0a56fa441ab8/authors.map
+wget https://gist.githubusercontent.com/salathe/637fb0568a3c75bad9ceee33a7ecc983/raw/c494088f5f664730e78e9cabd6ddeca22c4b9cb1/authors.map
 echo<<<EOF
 #!/bin/bash
 echo $1 <>
